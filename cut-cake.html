@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Cake 🎂</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cut-cake.css">
+</head>
+<body>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <main class="wrapper">
+    <header class="header">
+      <h1 class="title">Make a Wish! 🎂</h1>
+      <p class="subtitle" id="instruction">Enter your age and blow out the candles! 🕯️✨</p>
+      
+      <div class="control-panel">
+        <button class="mic-btn" id="micBtn">🎙️ Enable Mic Detection</button>
+        
+        <!-- Age Input Section -->
+        <div class="age-section">
+          <label for="ageInput">Enter your age:</label>
+          <input type="number" id="ageInput" min="1" max="50" value="1" placeholder="Age">
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive 3D Perspective Cake Container -->
+    <div class="cake-container" id="cakeContainer">
+
+      <!-- Cake Plate Base -->
+      <div class="cake-plate"></div>
+
+      <!-- 3D Layered Oval Cake Base -->
+      <div class="cake-3d" id="cake">
+        
+        <!-- Top Surface Ellipse -->
+        <div class="cake-top" id="cakeTop">
+          <!-- Dynamic 3D Candles Area -->
+          <div class="candles-area" id="candlesArea"></div>
+        </div>
+
+        <!-- 3D Cake Side Body & Icing -->
+        <div class="cake-body">
+          <div class="icing-drips"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Celebration Wishes Card -->
+    <div class="wish-box" id="wishBox">
+      <h2>🥳 Happy 21st Birthday! 🎉</h2>
+      <p>Here’s to a sweet year filled with joy, successes, and delicious moments! 💖✨</p>
+    </div>
+  </main>
+
+  <script src="cut-cake.js"></script>
+</body>
+</html>

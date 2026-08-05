@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Grand Finale ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cake.css">
+</head>
+<body>
+
+  <!-- Full Screen Fireworks & Particles Canvas -->
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- Parallax Stars Background -->
+  <div class="stars-layer" id="starsLayer"></div>
+
+  <main class="wrapper">
+    <header class="header">
+      <h1 class="title">The Final Chapter ✨</h1>
+      <p class="subtitle" id="instructionText">Click all 4 memory orbs to unlock the secret wish! 🔮</p>
+    </header>
+
+    <!-- Interactive Central Galaxy & Memory Orbs -->
+    <div class="orb-galaxy" id="orbGalaxy">
+      
+      <!-- Central Glowing Core -->
+      <div class="core-star" id="coreStar" title="Click to open Final Wish">
+        <div class="core-glow"></div>
+        <span>💖</span>
+      </div>
+
+      <!-- 4 Floating Crystal Memory Orbs -->
+      <div class="memory-orb orb-1" data-index="0">
+        <div class="orb-inner">📸</div>
+        <span class="orb-label">Memory #1</span>
+      </div>
+
+      <div class="memory-orb orb-2" data-index="1">
+        <div class="orb-inner">🌸</div>
+        <span class="orb-label">Memory #2</span>
+      </div>
+
+      <div class="memory-orb orb-3" data-index="2">
+        <div class="orb-inner">⭐</div>
+        <span class="orb-label">Memory #3</span>
+      </div>
+
+      <div class="memory-orb orb-4" data-index="3">
+        <div class="orb-inner">🎉</div>
+        <span class="orb-label">Memory #4</span>
+      </div>
+
+    </div>
+
+    <!-- Final Letter Card -->
+    <div class="final-card" id="finalCard">
+      <div class="card-badge">👑 Special Chapter</div>
+      <h2>🎉 Happy Birthday! 🎉</h2>
+      <p>Every single moment, smile, and dream of yours shines brighter than the stars. May this year bring you endless success, unbounded laughter, and pure happiness!</p>
+      
+      <div class="btn-group">
+        <a href="cut-cake.html" class="action-btn cut-cake-btn">🎂 Cut the Cake</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Full-Screen Interactive Photo Modal -->
+  <div class="photo-modal" id="photoModal">
+    <div class="modal-content">
+      <span class="close-modal" id="closeModal">&times;</span>
+      <div class="polaroid">
+        <img id="modalImg" src="" alt="Memory">
+        <p id="modalCaption">A precious moment ✨</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="cake.js"></script>
+</body>
+</html>

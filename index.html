@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PASSCODE UNLOCK OVERLAY -->
+  <div class="lock-screen" id="lockScreen">
+    <div class="lock-card">
+      <div class="lock-icon">🔒</div>
+      <h1>Secret Entry</h1>
+      <p>Enter the passcode to unlock your birthday surprise!</p>
+
+      <div class="input-group">
+        <input 
+          type="password" 
+          id="passcodeInput" 
+          placeholder="***************" 
+          maxlength="20"
+          autocomplete="off"
+        >
+        <button id="unlockBtn">Unlock ✨</button>
+      </div>
+
+      <p class="error-msg" id="errorMsg">Incorrect passcode! Try again ❌</p>
+    </div>
+  </div>
+
+  <!-- Dark overlay for final dimming effect -->
+  <div class="dark-overlay"></div>
+
+  <!-- Wind Storm Overlay Container -->
+  <div class="wind-overlay" id="windOverlay"></div>
+
+  <div class="card">
+    <!-- Animated Kawaii Cake -->
+    <div class="cake" id="cake">
+      
+      <!-- Candles -->
+      <div class="candles">
+        <div class="candle">
+          <div class="flame"></div>
+        </div>
+        <div class="candle">
+          <div class="flame"></div>
+        </div>
+        <div class="candle">
+          <div class="flame"></div>
+        </div>
+      </div>
+
+      <!-- Main Cake Body -->
+      <div class="cake-body">
+        
+        <!-- Text in Middle of Cake -->
+        <div class="cake-text">happy birthday</div>
+
+        <!-- Royal Blue Wavy Frosting -->
+        <div class="frosting">
+          <svg class="wave-svg" viewBox="0 0 100 28" preserveAspectRatio="none">
+            <path d="M0,0 L100,0 L100,14 Q93,26 86,14 Q79,26 72,14 Q65,26 58,14 Q51,26 44,14 Q37,26 30,14 Q23,26 16,14 Q9,26 0,14 Z" fill="#2B00FF"/>
+          </svg>
+        </div>
+
+        <!-- Kawaii Face -->
+        <div class="face">
+          <div class="eye">
+            <span class="pupil-glint"></span>
+          </div>
+          
+          <div class="mouth">
+            <span class="tongue"></span>
+          </div>
+          
+          <div class="eye">
+            <span class="pupil-glint"></span>
+          </div>
+        </div>
+
+        <!-- Bottom Sprinkles -->
+        <div class="sprinkles-bottom">
+          <span class="s s-cyan" style="transform: rotate(-15deg);"></span>
+          <span class="s s-pink" style="transform: rotate(20deg);"></span>
+          <span class="s s-purple" style="transform: rotate(-10deg);"></span>
+          <span class="s s-blue" style="transform: rotate(25deg);"></span>
+          <span class="s s-cyan" style="transform: rotate(-15deg);"></span>
+          <span class="s s-pink" style="transform: rotate(10deg);"></span>
+          <span class="s s-green" style="transform: rotate(-20deg);"></span>
+          <span class="s s-green" style="transform: rotate(15deg);"></span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Blow Candle Button -->
+    <button class="blow-btn" id="blowBtn">Blow Candles 🎂</button>
+
+    <!-- Hidden Wish Message -->
+    <div class="wish-msg" id="wishMsg">
+      <h2>Make a Wish! ✨</h2>
+      <p>Wishing you the happiest birthday filled with love and laughter! ❤️</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

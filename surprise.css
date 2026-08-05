@@ -1,0 +1,219 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #0d0d1a;
+  background-image: radial-gradient(circle at 50% 20%, #1c1a3a 0%, #080811 100%);
+  font-family: 'Poppins', sans-serif;
+  color: #ffffff;
+  padding: 40px 20px;
+  overflow-x: hidden;
+}
+
+/* Background floating particles */
+.stars-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.star {
+  position: absolute;
+  font-size: 14px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(105vh) rotate(0deg); opacity: 0.2; }
+  50% { opacity: 0.8; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* Main Layout Wrapper */
+.wrapper {
+  position: relative;
+  z-index: 10;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.header {
+  margin-bottom: 40px;
+}
+
+.title {
+  font-family: 'Fredoka One', cursive, sans-serif;
+  font-size: 2.5rem;
+  color: #ff3366;
+  text-shadow: 0 0 20px rgba(255, 51, 102, 0.5);
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: #ffeaa7;
+  font-weight: 300;
+}
+
+/* Original Polaroid Gallery Grid */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  justify-items: center;
+  margin-bottom: 50px;
+}
+
+.polaroid {
+  background: #ffffff;
+  padding: 12px 12px 20px 12px;
+  border-radius: 6px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 51, 102, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  width: 100%;
+  max-width: 240px;
+}
+
+.polaroid:nth-child(odd) {
+  transform: rotate(-2deg);
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.polaroid:hover {
+  transform: scale(1.05) rotate(0deg) translateY(-8px);
+  box-shadow: 0 15px 35px rgba(255, 51, 102, 0.4);
+  z-index: 20;
+}
+
+.photo-frame {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #000;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.polaroid:hover .photo-frame img {
+  transform: scale(1.08);
+}
+
+.caption {
+  margin-top: 12px;
+  color: #222222;
+  text-align: center;
+}
+
+.caption-text {
+  font-family: 'Sacramento', cursive;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.date {
+  font-size: 0.7rem;
+  color: #888888;
+  display: block;
+  margin-top: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Enhanced Celebrate Button Styling */
+.button-wrapper {
+  margin: 30px 0 40px 0;
+}
+
+.celebrate-btn {
+  position: relative;
+  background: linear-gradient(135deg, #ff2a6d 0%, #ff5e00 50%, #ff2a6d 100%);
+  background-size: 200% auto;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+  padding: 16px 48px;
+  font-size: 1.25rem;
+  font-family: 'Fredoka One', cursive, sans-serif;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(255, 42, 109, 0.6), 0 8px 25px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  user-select: none;
+  animation: pulseGlow 2.5s infinite ease-in-out;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(255, 42, 109, 0.6), 0 8px 25px rgba(0, 0, 0, 0.5);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(255, 94, 0, 0.9), 0 12px 30px rgba(0, 0, 0, 0.6);
+    transform: scale(1.04);
+  }
+}
+
+.celebrate-btn:hover {
+  background-position: right center;
+  transform: scale(1.08) translateY(-3px) !important;
+  border-color: #ffffff;
+  box-shadow: 0 0 40px rgba(255, 42, 109, 0.9), 0 12px 30px rgba(0, 0, 0, 0.7);
+}
+
+.celebrate-btn:active {
+  transform: scale(0.95) translateY(0) !important;
+}
+
+/* Footer Note */
+.footer-note {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 51, 102, 0.3);
+  border-radius: 20px;
+  padding: 20px;
+  color: #32ff7e;
+  font-size: 1.1rem;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Party Popper Confetti Particle */
+.popper-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 100;
+  font-size: 22px;
+  will-change: transform, opacity;
+  animation: popperPop 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes popperPop {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--vx), var(--vy)) scale(0.3) rotate(720deg);
+    opacity: 0;
+  }
+}

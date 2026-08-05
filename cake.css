@@ -1,0 +1,291 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 30%, #1a0523 0%, #05020a 100%);
+  font-family: 'Poppins', sans-serif;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 20px;
+  position: relative;
+}
+
+#fireworksCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.stars-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.wrapper {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+}
+
+.title {
+  font-family: 'Fredoka One', cursive, sans-serif;
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, #ff2a6d 0%, #fffa65 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 0 15px rgba(255, 42, 109, 0.6));
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #ffeaa7;
+  margin-bottom: 25px;
+}
+
+/* --- ORB GALAXY CONTAINER --- */
+.orb-galaxy {
+  position: relative;
+  width: 320px;
+  height: 320px;
+  margin: 0 auto 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Core Star */
+.core-star {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff2a6d 0%, #9d4edd 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2.2rem;
+  cursor: pointer;
+  z-index: 5;
+  box-shadow: 0 0 30px #ff2a6d, 0 0 60px #9d4edd;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.core-star:hover {
+  transform: scale(1.15);
+  box-shadow: 0 0 45px #ff2a6d, 0 0 80px #fffa65;
+}
+
+.core-glow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px dashed #fffa65;
+  animation: spinGlow 10s linear infinite;
+}
+
+@keyframes spinGlow {
+  100% { transform: rotate(360deg); }
+}
+
+/* Memory Orbs Positioned Around Center */
+.memory-orb {
+  position: absolute;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.orb-inner {
+  font-size: 1.5rem;
+}
+
+.orb-label {
+  font-size: 0.65rem;
+  color: #fffa65;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.memory-orb:hover {
+  transform: scale(1.2) translateY(-5px);
+  border-color: #fffa65;
+  box-shadow: 0 0 20px #fffa65;
+}
+
+.memory-orb.viewed {
+  background: rgba(50, 255, 126, 0.25);
+  border-color: #32ff7e;
+  box-shadow: 0 0 15px #32ff7e;
+}
+
+/* Orb Locations around 320px circle */
+.orb-1 { top: 10px; left: 125px; animation: floatOrb 3s ease-in-out infinite alternate; }
+.orb-2 { top: 125px; right: 10px; animation: floatOrb 3.5s ease-in-out infinite alternate 0.5s; }
+.orb-3 { bottom: 10px; left: 125px; animation: floatOrb 3.2s ease-in-out infinite alternate 1s; }
+.orb-4 { top: 125px; left: 10px; animation: floatOrb 3.8s ease-in-out infinite alternate 1.5s; }
+
+@keyframes floatOrb {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-10px); }
+}
+
+/* --- FINAL LETTER CARD --- */
+.final-card {
+  display: none;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 42, 109, 0.5);
+  border-radius: 24px;
+  padding: 30px 25px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+  animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popUp {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.card-badge {
+  display: inline-block;
+  background: rgba(255, 250, 101, 0.2);
+  border: 1px solid #fffa65;
+  color: #fffa65;
+  padding: 4px 14px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.final-card h2 {
+  color: #32ff7e;
+  font-family: 'Fredoka One', cursive, sans-serif;
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+
+.final-card p {
+  color: #ffeaa7;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.action-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #ff2a6d, #ff758c);
+  color: #ffffff;
+  padding: 12px 28px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(255, 42, 109, 0.5);
+  transition: transform 0.2s ease;
+}
+
+.action-btn:hover {
+  transform: scale(1.05);
+}
+
+/* --- PHOTO MODAL --- */
+.photo-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.modal-content {
+  position: relative;
+  max-width: 360px;
+  width: 100%;
+  animation: modalZoom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes modalZoom {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.close-modal {
+  position: absolute;
+  top: -18px;
+  right: -12px;
+  background: #ff2a6d;
+  color: #ffffff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  z-index: 105;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.polaroid {
+  background: #ffffff;
+  padding: 15px 15px 25px;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+  transform: rotate(-2deg);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.polaroid p {
+  color: #111111;
+  font-family: 'Fredoka One', cursive, sans-serif;
+  font-size: 1.1rem;
+  margin-top: 15px;
+  text-align: center;
+}

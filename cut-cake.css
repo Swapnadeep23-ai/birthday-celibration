@@ -1,0 +1,300 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 30%, #2b0b23 0%, #0a0410 100%);
+  font-family: 'Poppins', sans-serif;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  padding: 20px;
+}
+
+/* Full Screen Celebration Canvas */
+#confettiCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99;
+}
+
+.wrapper {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+}
+
+.title {
+  font-family: 'Fredoka One', cursive, sans-serif;
+  font-size: 2.6rem;
+  background: linear-gradient(135deg, #ff2a6d 0%, #fffa65 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  margin-bottom: 6px;
+  filter: drop-shadow(0 0 15px rgba(255, 42, 109, 0.6));
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #ffeaa7;
+  margin-bottom: 15px;
+}
+
+/* --- CONTROL PANEL & AGE INPUT --- */
+.control-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.mic-btn {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 250, 101, 0.5);
+  color: #fffa65;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.mic-btn:hover {
+  background: rgba(255, 250, 101, 0.25);
+  transform: scale(1.05);
+}
+
+.mic-btn.active {
+  background: rgba(50, 255, 126, 0.2);
+  border-color: #32ff7e;
+  color: #32ff7e;
+}
+
+.age-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 6px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.age-section label {
+  font-size: 0.85rem;
+  color: #ffeaa7;
+  font-weight: 600;
+}
+
+.age-section input {
+  width: 60px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1.5px solid #ff2a6d;
+  background: #ffffff;
+  color: #0d0d1a;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  font-size: 0.95rem;
+}
+
+/* --- 3D CAKE PERSPECTIVE CONTAINER --- */
+.cake-container {
+  position: relative;
+  width: 380px;
+  height: 290px;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  perspective: 900px;
+}
+
+/* Cake Plate / Base */
+.cake-plate {
+  position: absolute;
+  bottom: 0px;
+  width: 360px;
+  height: 110px;
+  background: radial-gradient(ellipse at center, #ffffff 0%, #d1d5db 70%, #9ca3af 100%);
+  border-radius: 50%;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7), inset 0 0 10px rgba(255, 255, 255, 0.8);
+  transform: rotateX(25deg);
+  z-index: 1;
+}
+
+.cake-3d {
+  position: relative;
+  width: 320px;
+  height: 120px;
+  bottom: 12px;
+  transform-style: preserve-3d;
+  transform: rotateX(25deg);
+  z-index: 2;
+}
+
+/* Top Oval Surface */
+.cake-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: radial-gradient(ellipse at center, #ff85a2 0%, #d81b60 100%);
+  border-radius: 50%;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2);
+  z-index: 5;
+}
+
+/* Cake Side Depth */
+.cake-body {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  background: linear-gradient(to bottom, #d81b60, #880e4f);
+  border-radius: 0 0 50% 50% / 0 0 50px 50px;
+  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.6);
+  z-index: 4;
+}
+
+.icing-drips {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 100%;
+  height: 18px;
+  background: #ffffff;
+  border-radius: 0 0 50% 50% / 0 0 15px 15px;
+  opacity: 0.95;
+}
+
+/* --- REALISTIC CANDLES AREA --- */
+.candles-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.candle-item {
+  position: absolute;
+  width: 8px;
+  height: 36px;
+  background: linear-gradient(90deg, #00f5d4 0%, #00b4d8 50%, #0077b6 100%);
+  border-radius: 3px 3px 1px 1px;
+  transform-origin: bottom center;
+  transform: translate(-50%, -100%) rotateX(-25deg);
+  filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.5));
+  animation: dropCandle 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Realistic Wax Ring Base Shadow on Surface */
+.candle-item::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+@keyframes dropCandle {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -80px) rotateX(-25deg) scale(1.4);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -100%) rotateX(-25deg) scale(var(--candle-scale, 1));
+  }
+}
+
+.candle-item .wick {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.5px;
+  height: 5px;
+  background: #111111;
+}
+
+.candle-item .flame {
+  width: 12px;
+  height: 18px;
+  background: radial-gradient(ellipse at bottom, #fffa65 0%, #ff7f50 60%, transparent 100%);
+  border-radius: 50% 50% 35% 35%;
+  position: absolute;
+  top: -16px;
+  left: -2px;
+  box-shadow: 0 0 12px #fffa65, 0 0 20px #ff7f50;
+  animation: flicker 0.6s ease-in-out infinite alternate;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.candle-item.extinguished .flame {
+  opacity: 0;
+  transform: scale(0.1);
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  0% { transform: scale(1) rotate(-2deg); }
+  100% { transform: scale(1.15) rotate(2deg); }
+}
+
+/* Wish Box */
+.wish-box {
+  display: none;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(255, 42, 109, 0.5);
+  border-radius: 24px;
+  padding: 25px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+  animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  margin-top: 15px;
+}
+
+@keyframes popUp {
+  0% { transform: scale(0.7); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.wish-box h2 {
+  color: #32ff7e;
+  font-family: 'Fredoka One', cursive, sans-serif;
+  margin-bottom: 8px;
+  font-size: 1.6rem;
+}
+
+.wish-box p {
+  color: #ffeaa7;
+  font-size: 1.05rem;
+}
